@@ -1,20 +1,34 @@
+
 import { EnvVarWarning } from "@/components/env-var-warning";
 import { AuthButton } from "@/components/auth-button";
 import { hasEnvVars } from "@/lib/utils";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Factory } from "lucide-react";
 
 export function SiteHeader() {
   return (
-    <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-      <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-        <Link href="/" className="font-semibold">
-          TXIRBIL <span className="text-muted-foreground">Planta 4.0</span>
+    <nav className="w-full bg-white border-b shadow-sm">
+      <div className="max-w-6xl mx-auto flex justify-between items-center p-4 px-6">
+        <Link href="/" className="flex items-center gap-3">
+          <div className="industrial-gradient rounded-xl p-2 text-white">
+            <Factory size={25} />
+          </div>
+
+          <div>
+            <span className="block font-extrabold text-lg text-blue-950">
+              TXIRBIL
+            </span>
+            <span className="block text-xs text-teal-700 font-semibold">
+              PLANTA 4.0
+            </span>
+          </div>
         </Link>
+
         {!hasEnvVars ? (
           <EnvVarWarning />
         ) : (
-          <Suspense>
+          <Suspense fallback={<span>Cargando...</span>}>
             <AuthButton />
           </Suspense>
         )}

@@ -1,49 +1,109 @@
+
 # TXIRBIL Planta 4.0
 
-> Plataforma web de gestión de planta para **TXIRBIL Mecanizados S.L.** (empresa ficticia)
-> Proyecto de **Digitalización aplicada a los sectores productivos** · 2ª evaluación
+Plataforma web de gestión industrial para
+TXIRBIL Mecanizados S.L.
 
-| | |
-|---|---|
-| **Autor/a** | _Nombre y apellidos_ |
-| **Web publicada** | _https://....vercel.app_ |
-| **Usuarios de prueba** | _Ver la entrega en el aula virtual (nunca pongas contraseñas aquí)_ |
+Proyecto de Digitalización aplicada a los sectores productivos.
 
----
+## Descripción
 
-## 1. Qué es
-_En 3–4 líneas: qué problema de TXIRBIL resuelve tu plataforma y para quién._
+TXIRBIL Planta 4.0 es una plataforma digital diseñada
+para mejorar la gestión de una planta industrial.
 
-## 2. Funcionalidades
-_Marca lo que está terminado y añade capturas en `docs/capturas/`._
+Permite centralizar la información de producción,
+calidad y mantenimiento, además de incorporar
+herramientas de análisis de datos e inteligencia artificial.
 
-- [ ] Portada e identidad visual
-- [ ] Inicio de sesión y roles (dirección, calidad, operario, cliente)
-- [ ] Consulta de órdenes de fabricación
-- [ ] Formulario de parte de producción e incidencias
-- [ ] Panel de control con KPI (OEE, rechazo, OTD, no calidad)
-- [ ] Clasificador de incidencias con IA
-- [ ] Asistente «Pregunta a la planta»
-- [ ] Aviso legal, privacidad y cookies
+## Funcionalidades
 
-## 3. Arquitectura
-_Dibuja (puede ser una imagen) quién habla con quién: navegador, Vercel (Next.js), Supabase (base de datos + Auth) y Gemini (IA). Indica dónde están guardadas las claves._
+- Gestión de órdenes de fabricación.
+- Control de producción.
+- Registro de incidencias.
+- Seguimiento de calidad.
+- Panel de indicadores industriales.
+- Clasificación de incidencias mediante IA.
+- Asistente inteligente para consultas.
+- Sistema de autenticación y gestión de usuarios.
 
-## 4. Datos y analítica
-_Tablas usadas, KPI calculados y las 3 conclusiones de negocio más importantes que has descubierto._
+## Tecnologías utilizadas
 
-## 5. Seguridad
-_Roles, políticas RLS, gestión de secretos y resumen de la auditoría (enlace a `docs/checklist-seguridad.md`)._
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Supabase
+- Vercel
+- Google Gemini
+- Recharts
 
-## 6. Inteligencia artificial
-_Qué hace la IA, qué modelo se usa, qué datos se le envían y cuáles no, el system prompt, la precisión medida y la clasificación de riesgo según el AI Act._
+## Instalación
 
-## 7. Proceso
-- Diario de prompts: [`docs/diario-de-prompts.md`](docs/diario-de-prompts.md)
-- Fichas de sprint: [`docs/sprints/`](docs/sprints/)
+Clonar el repositorio:
 
-## 8. Tecnologías
-Next.js · TypeScript · Tailwind CSS · shadcn/ui · Supabase · Vercel · Recharts · Vercel AI SDK · Google Gemini · GitHub Copilot
+```bash
+git clone https://github.com/Gorkai67/digi-txirbil-project.git
+```
 
----
-<sub>Plantilla basada en el *Next.js + Supabase Starter* (MIT). Para la puesta en marcha, consulta [`docs/00-guia-de-arranque.md`](docs/00-guia-de-arranque.md).</sub>
+Entrar en la carpeta:
+
+```bash
+cd digi-txirbil-project
+```
+
+Instalar dependencias:
+
+```bash
+npm install
+```
+
+Crear el archivo de variables de entorno:
+
+```bash
+cp .env.example .env.local
+```
+
+Configurar las variables necesarias de Supabase
+y los servicios utilizados por la aplicación.
+
+Iniciar el servidor:
+
+```bash
+npm run dev
+```
+
+Abrir en el navegador:
+
+http://localhost:3000
+
+## Desarrollo
+
+Para comprobar que el proyecto compila:
+
+```bash
+npm run build
+```
+
+Para ejecutar el análisis de código:
+
+```bash
+npm run lint
+```
+
+## Seguridad
+
+Las credenciales y variables privadas deben
+almacenarse en variables de entorno.
+
+No subir archivos `.env` ni claves privadas
+al repositorio.
+
+## Autor
+
+Proyecto académico de Digitalización industrial.
+
+## Licencia
+
+Proyecto educativo.
+1

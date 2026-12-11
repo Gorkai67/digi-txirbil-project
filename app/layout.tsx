@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { ThemeProvider } from "next-themes";
@@ -9,8 +10,9 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "TXIRBIL Planta 4.0",
-  description: "Plataforma de gestión de planta de TXIRBIL Mecanizados S.L.",
+  title: "TXIRBIL Planta 4.0 | Gestión Industrial",
+  description:
+    "Plataforma digital de TXIRBIL Mecanizados S.L. para gestionar producción, calidad, mantenimiento y análisis industrial.",
 };
 
 const geistSans = Geist({
@@ -29,7 +31,7 @@ export default function RootLayout({
       <body className={`${geistSans.className} antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
