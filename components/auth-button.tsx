@@ -12,12 +12,14 @@ export async function AuthButton() {
   const user = data?.claims;
 
   return user ? (
-    <div className="flex items-center gap-4">
-      Hey, {user.email}!
+    <div className="flex w-full min-w-0 items-center justify-end gap-2 sm:w-auto sm:gap-4">
+      <span className="hidden max-w-44 truncate text-sm sm:inline">
+        Hey, {user.email}!
+      </span>
       <LogoutButton />
     </div>
   ) : (
-    <div className="flex gap-2">
+    <div className="flex w-full justify-end gap-2 sm:w-auto">
       <Button asChild size="sm" variant={"outline"}>
         <Link href="/auth/login">Sign in</Link>
       </Button>

@@ -3,8 +3,11 @@ import { Button } from "./ui/button";
 
 export function EnvVarWarning() {
   return (
-    <div className="flex gap-4 items-center">
-      <Badge variant={"outline"} className="font-normal">
+    <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:gap-4">
+      <Badge
+        variant={"outline"}
+        className="max-w-full whitespace-normal text-center font-normal leading-snug"
+      >
         Supabase environment variables required
       </Badge>
       <div className="flex gap-2">

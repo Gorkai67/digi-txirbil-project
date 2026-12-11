@@ -1,9 +1,14 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { hasEnvVars } from "@/lib/utils";
 import { InfoIcon, Factory } from "lucide-react";
 
 export default async function ProtectedPage() {
+  if (!hasEnvVars) {
+    redirect("/auth/login");
+  }
+
   const supabase = await createClient();
 
   const { data, error } = await supabase.auth.getClaims();
@@ -13,20 +18,18 @@ export default async function ProtectedPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background p-6 md:p-12">
-      <div className="max-w-5xl mx-auto space-y-8">
+    <main className="w-full bg-background p-4 sm:p-6 md:p-12">
+      <div className="mx-auto max-w-5xl space-y-6 sm:space-y-8">
 
-        <div className="industrial-gradient rounded-2xl p-8 text-white">
-          <div className="flex items-center gap-3 mb-5">
+        <div className="industrial-gradient rounded-2xl p-5 text-white sm:p-8">
+          <div className="mb-5 flex flex-wrap items-center gap-3">
             <Factory size={32} />
             <span className="font-semibold">
               TXIRBIL Planta 4.0
             </span>
           </div>
 
-          <h1 className="text-3xl font-bold mb-3">
-            Panel de planta
-          </h1>
+          <h1 className="text-3xl font-bold mb-3">Panel de control</h1>
 
           <p className="text-white/80">
             Bienvenido al sistema de gestión industrial.
@@ -50,7 +53,7 @@ export default async function ProtectedPage() {
             Sesión iniciada como:
           </p>
 
-          <strong>
+          <strong className="block break-all sm:break-normal">
             {String(data.claims.email ?? "")}
           </strong>
 

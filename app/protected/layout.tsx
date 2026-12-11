@@ -1,20 +1,34 @@
-import { SiteFooter } from "@/components/site-footer";
+import { ProtectedNav } from "@/components/protected-nav";
 import { SiteHeader } from "@/components/site-header";
+import { createClient } from "@/lib/supabase/server";
+import { hasEnvVars } from "@/lib/utils";
+import { redirect } from "next/navigation";
 
-// Todo lo que esté dentro de /protected exige haber iniciado sesión
-// (lo controla proxy.ts + lib/supabase/proxy.ts).
-export default function ProtectedLayout({
+export const dynamic = "force-dynamic";
+
+export default async function ProtectedLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  if (!hasEnvVars) {
+    redirect("/auth/login");
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.getClaims();
+
+  if (error || !data?.claims) {
+    redirect("/auth/login");
+  }
+
   return (
-    <main className="min-h-screen flex flex-col items-center">
+    <div className="flex flex-col bg-background">
       <SiteHeader />
-      <div className="flex-1 w-full max-w-5xl flex flex-col gap-10 p-5">
+      <ProtectedNav />
+      <div className="mx-auto w-full max-w-6xl flex-1 p-5 sm:px-8">
         {children}
       </div>
-      <SiteFooter />
-    </main>
+    </div>
   );
 }
